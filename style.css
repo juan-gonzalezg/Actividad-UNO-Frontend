@@ -1,0 +1,405 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+:root {
+    /* Paleta exacta UNO Minimalista */
+    --red: #ff3b30;
+    --yellow: #ffcc00;
+    --green: #4cd964;
+    --blue: #007aff;
+    --dark-bg: #0a0a0c;
+    --card-bg: #ffffff;
+    --panel-bg: rgba(255, 255, 255, 0.03);
+    --border-color: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--dark-bg);
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.hidden { display: none !important; }
+
+/* ==========================================
+   PANTALLA DE LOBBY / LOGIN
+   ========================================== */
+.screen {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.lobby-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    padding: 40px;
+    border-radius: 24px;
+    backdrop-filter: blur(20px);
+    text-align: center;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.uno-logo {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.uno-logo span {
+    color: var(--red);
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 30px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input[type="text"] {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-color);
+    padding: 16px 20px;
+    border-radius: 12px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus {
+    border-color: rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.08);
+}
+
+button {
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#btn-join {
+    background: #ffffff;
+    color: #000000;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 1rem;
+}
+
+#btn-join:hover {
+    background: rgba(255,255,255,0.9);
+    transform: translateY(-2px);
+}
+
+#waiting-room {
+    margin-top: 35px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 25px;
+    text-align: left;
+}
+
+#waiting-room h3 {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 15px;
+}
+
+#players-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#players-list li {
+    background: rgba(255,255,255,0.02);
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.03);
+    font-size: 0.95rem;
+}
+
+.spinner {
+    width: 24px;
+    height: 24px;
+    border: 2px solid rgba(255,255,255,0.1);
+    border-top-color: #fff;
+    border-radius: 50%;
+    margin: 0 auto;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ==========================================
+   INTERFAZ PRINCIPAL DEL JUEGO
+   ========================================== */
+#game-screen {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 20px;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+}
+
+/* INDICADORES DINÁMICOS DE TURNO */
+#turn-indicator {
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+#turn-indicator.waiting-turn {
+    color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#turn-indicator.active-turn {
+    color: #000000 !important;
+    background: #ffffff !important;
+    font-weight: 800;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+    animation: pulseGlow 2s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(1); box-shadow: 0 0 25px rgba(255, 255, 255, 0.3); }
+    50% { transform: scale(1.03); box-shadow: 0 0 40px rgba(255, 255, 255, 0.6); }
+    100% { transform: scale(1); box-shadow: 0 0 25px rgba(255, 255, 255, 0.3); }
+}
+
+#uno-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-action {
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    border: none;
+}
+
+.action-uno {
+    background: var(--red);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(255, 59, 48, 0.4);
+}
+
+.action-uno:hover {
+    transform: scale(1.05);
+    background: #ff453a;
+}
+
+.action-corte {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.action-corte:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+/* MESA CENTRAL */
+.table-container {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+}
+
+.center-deck {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: center;
+    min-height: 210px;
+}
+
+/* CARTAS GENERALES */
+.card {
+    width: 130px;
+    height: 195px;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: #141419;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease, filter 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* REVERSO DEL MAZO DE ROBAR (Efecto base estático) */
+.card-back {
+    border: 2px solid #ffffff !important;
+    background: var(--red) !important;
+    box-shadow: 0 12px 35px rgba(255, 59, 48, 0.3);
+}
+
+.card-back::after {
+    content: "UNO";
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 2px;
+    transform: rotate(-15deg);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ANIMACIÓN: El mazo brilla e invita a clickear SOLO cuando es tu turno */
+.card-back.your-turn-deck {
+    animation: deckGlow 1.5s infinite alternate ease-in-out;
+}
+
+@keyframes deckGlow {
+    from {
+        box-shadow: 0 12px 35px rgba(255, 59, 48, 0.3);
+        transform: translateY(0);
+    }
+    to {
+        box-shadow: 0 15px 45px rgba(255, 59, 48, 0.8), 0 0 20px rgba(255, 255, 255, 0.4);
+        transform: translateY(-4px);
+    }
+}
+
+/* MANO DEL JUGADOR */
+.player-hand-container {
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+}
+
+.player-hand-container h3 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 20px;
+}
+
+.hand-row {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 10px;
+    min-height: 210px;
+}
+
+/* CONTROL DE INTERACCIÓN DE LA MANO SEGÚN EL TURNO */
+/* Cuando NO es tu turno: las cartas se apagan */
+body:not(.my-turn-active) #player-hand .card {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(30%);
+}
+
+/* Cuando SÍ es tu turno: las cartas brillan y se elevan al hacer hover */
+body.my-turn-active #player-hand .card:hover {
+    transform: translateY(-15px) scale(1.06);
+    box-shadow: 0 15px 35px rgba(255,255,255,0.15);
+    border-color: rgba(255,255,255,0.5);
+}
+
+/* ==========================================
+   MODAL DE ALERTA / PENALIZACIÓN
+   ========================================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.modal-content {
+    background: #141419;
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 40px;
+    border-radius: 24px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+}
+
+#popup-title {
+    color: var(--yellow);
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+#popup-message {
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.btn-modal {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 14px 35px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+}
+
+.btn-modal:hover {
+    background: rgba(255,255,255,0.9);
+    transform: scale(1.03);
+}

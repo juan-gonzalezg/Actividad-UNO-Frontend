@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNO Master - UCAB</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="lobby-screen" class="screen">
+        <div class="lobby-card">
+            <h1 class="uno-logo">UNO<span>MASTER</span></h1>
+            <p class="subtitle">Programación Orientada a la Web</p>
+            <div class="form-group">
+                <input type="text" id="username-input" placeholder="Escribe tu nickname..." maxlength="15">
+                <button id="btn-join">Entrar al Lobby</button>
+            </div>
+            <div id="waiting-room" class="hidden">
+                <h3>Jugadores conectados (<span id="player-count">0</span>/4):</h3>
+                <ul id="players-list"></ul>
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen hidden">
+        <header class="game-header">
+            <div class="game-status">
+                <span id="turn-indicator">Esperando turno...</span>
+            </div>
+            <div id="uno-actions" class="hidden">
+                <button id="btn-uno" class="btn-action action-uno">¡CANTAR UNO!</button>
+                <button id="btn-corte" class="btn-action action-corte">Cantar Corte 👁️</button>
+            </div>
+        </header>
+
+        <main class="table-container">
+            <div class="center-deck">
+                <div id="draw-deck" class="card card-back"></div>
+    
+                <div id="discard-pile" class="card"></div>
+            </div>
+
+            <section class="player-hand-container">
+                <h3>Tu Mano</h3>
+                <div id="player-hand" class="hand-row"></div>
+            </section>
+        </main>
+    </div>
+
+    <div id="popup-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="popup-title">¡ATENCIÓN!</h2>
+            <p id="popup-message">Has sido penalizado...</p>
+            <button id="btn-resolve-popup" class="btn-modal">Entendido</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
