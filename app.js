@@ -5,7 +5,7 @@
 // 1. Conexión WebSocket
 // Local: 'ws://localhost:3000'
 // Producción (Render): 'wss://tu-servidor-uno.onrender.com'
-const SOCKET_URL = 'ws://localhost:3000'; 
+const SOCKET_URL = 'wss://actividad-uno-backend.onrender.com'; 
 
 // 2. Ruta de las imágenes de las cartas (Assets)
 // Si tu carpeta assets está dentro de 'back', usa: 'back/assets/'
